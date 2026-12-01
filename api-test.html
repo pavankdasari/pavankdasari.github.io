@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio API Test</title>
+  <style>
+    body {
+      background: #05070d;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      padding: 40px;
+    }
+
+    .success {
+      color: #4ade80;
+    }
+
+    .error {
+      color: #f87171;
+    }
+
+    pre {
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      overflow: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Supabase Connection Test</h1>
+  <p id="status">Testing connection...</p>
+  <pre id="result"></pre>
+
+  <script>
+    const SUPABASE_URL =
+      "https://ltkzfujfdvdngeceqbco.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_2eNuMaECn2dMdKjUo0E9iQ_oGuhVPEM";
+
+    async function testConnection() {
+      const status = document.getElementById("status");
+      const result = document.getElementById("result");
+
+      try {
+        const response = await fetch(
+          `${SUPABASE_URL}/rest/v1/profile?select=full_name,professional_title,experience_years&is_published=eq.true`,
+          {
+            headers: {
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+            }
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(JSON.stringify(data));
+        }
+
+        status.textContent = "Supabase connection successful";
+        status.className = "success";
+        result.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        status.textContent = "Supabase connection failed";
+        status.className = "error";
+        result.textContent = error.message;
+      }
+    }
+
+    testConnection();
+  </script>
+</body>
+</html>
