@@ -4,3 +4,6 @@
 section{content-visibility:auto;contain-intrinsic-size:800px}
 .hero{content-visibility:visible}
 @media (forced-colors:active){.btn,.availability,article{border:1px solid ButtonText}}
+
+/* Dynamic portfolio states */
+.skill-icon{font-size:1.15rem;color:#fff}
